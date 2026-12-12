@@ -210,6 +210,48 @@ progress::-moz-progress-bar{background:#ffde30}
 #roles button[aria-pressed=true]::before{content:"✓";line-height:1}
 @media(max-width:430px){#roles button[aria-pressed=true]::before{content:none}}
 
+/* Language controls and space for English names */
+#languageBtn{font:bold 17px "Arial",sans-serif;color:#ffef71}
+#language{margin-left:auto;border:2px solid #7263af;border-radius:10px;background:#150d3a;color:white;padding:9px 14px;font:inherit}
+html:lang(en){font-family:"Segoe UI",Arial,sans-serif}
+:lang(en) .logo,:lang(en) h1,:lang(en) #headline,:lang(en) #start,:lang(en) .tile b,:lang(en) #wheel text{font-family:Impact,"Arial Black",sans-serif;font-weight:900}
+:lang(en) h1{font-size:17cqw;letter-spacing:.01em}
+:lang(en) #wheel text{font-size:22px;stroke-width:5px;letter-spacing:.2px;font-weight:500}
+:lang(en) #start{font-size:9cqw;gap:.55em}
+:lang(en) .tile b{letter-spacing:.018em;font-weight:500;white-space:nowrap}
+:lang(en) .tile small{font-size:7cqw;font-weight:bold}
+:lang(en) #recent{width:max-content;max-width:94vw}
+:lang(en) #roles{grid-template-columns:repeat(3,minmax(0,1fr))}
+:lang(en) #roles button{font-size:13px}
+:lang(en) #roster{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+:lang(en) #faceGrid{grid-template-columns:repeat(auto-fill,minmax(103px,1fr))}
+:lang(en) #pool .row{flex-wrap:wrap}
+:lang(en) .bottom small{font-size:13px}
+:lang(en) .shortcuts{min-width:150px}
+@media(max-width:780px),(max-aspect-ratio:10/11){
+ :lang(en) h1{font-size:12cqw}
+ :lang(en) #start{font-size:8cqw}
+ :lang(en) .logo{font-size:clamp(15px,4.6vw,22px);letter-spacing:0;gap:4px}
+ #languageBtn{font-size:14px}
+ :lang(en) #headline{font-size:clamp(25px,7.5vw,38px)}
+}
+@media(max-width:480px){
+ :lang(en) #roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :lang(en) #roles button{font-size:12px}
+ :lang(en) #prefs .tabs button{font-size:12px}
+ :lang(en) #selected{flex-basis:100%}
+ :lang(en) #save{font-size:14px}
+ :lang(en) .option label{font-size:14px}
+ :lang(en) #faceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ :lang(en) #faceGrid button{font-size:12px}
+ :lang(en) #roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :lang(en) .uploadBar h3 output{display:block}
+ :lang(en) input[type=search]{padding:8px}
+ :lang(en) .uploadBar p{font-size:12px}
+ :lang(en) #gap{width:30%}
+}
+@media(max-width:365px){nav{gap:4px}nav button{width:33px;height:35px}.logo{font-size:17px}header{padding-inline:2.6vw}}
+
 </style>
 </head>
 <body>
@@ -260,7 +302,7 @@ progress::-moz-progress-bar{background:#ffde30}
 </svg>
 <header>
 <div class="logo"><svg viewBox="-80 -80 160 160" aria-hidden="true"><use href="#badge" width="160" height="160" x="-80" y="-80"/></svg><strong>荒野<span>转盘</span></strong></div>
-<nav><button id="statBtn" title="统计与记录" aria-label="统计与记录" data-icon="chart"></button><button id="audioBtn" title="音效" aria-label="音效"></button><button id="settingsBtn" title="个性设置" aria-label="个性设置" data-icon="gear"></button></nav>
+<nav><button id="languageBtn" title="English" aria-label="English">EN</button><button id="statBtn" title="统计与记录" aria-label="统计与记录" data-icon="chart"></button><button id="audioBtn" title="音效" aria-label="音效"></button><button id="settingsBtn" title="个性设置" aria-label="个性设置" data-icon="gear"></button></nav>
 </header>
 <main>
 <section id="home">
@@ -280,7 +322,7 @@ progress::-moz-progress-bar{background:#ffde30}
 <button id="skip" hidden>跳过动画 ›</button>
 <div id="notice" role="status"></div>
 <dialog id="prefs" aria-labelledby="prefsTitle">
-<div class="bar"><h2 id="prefsTitle">个性设置</h2><button aria-label="关闭" data-icon="close" class="close"></button></div>
+<div class="bar"><h2 id="prefsTitle">个性设置</h2><button aria-label="关闭窗口" data-icon="close" class="close"></button></div>
 <div class="tabs"><button data-page="play">玩法</button><button data-page="pool">角色池</button><button data-page="faces">头像</button><button data-page="general">通用</button></div>
 <div class="scroll">
 <div id="play">
@@ -306,6 +348,7 @@ progress::-moz-progress-bar{background:#ffde30}
 <details id="chances"><summary>下次抽取概率</summary><p id="explain"></p><div id="odds"></div></details>
 </div>
 <div id="general" hidden>
+<label>语言<select id="language"><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option></select></label>
 <label>极速模式<input type="checkbox" id="fastOpt"></label>
 <label>音效音量 <output id="volVal"></output><input type="range" min="0" max="100" step="5" id="vol"></label>
 <p>抽取偏好、轮巡进度和出战记录保存在本机当前浏览器中。</p>
@@ -321,7 +364,7 @@ progress::-moz-progress-bar{background:#ffde30}
 </div>
 <div class="bar bottom"><small id="saveHint">保存在当前浏览器</small><button id="save">保存设置</button></div>
 </dialog>
-<dialog id="stats" aria-labelledby="statTitle"><div class="bar"><h2 id="statTitle">出战统计</h2><button data-icon="close" aria-label="关闭" class="close"></button></div><div id="records" class="scroll"></div><div class="bar bottom"><small>仅统计本机已确定的角色</small><button id="clear">清空记录</button></div></dialog>
+<dialog id="stats" aria-labelledby="statTitle"><div class="bar"><h2 id="statTitle">出战统计</h2><button data-icon="close" aria-label="关闭窗口" class="close"></button></div><div id="records" class="scroll"></div><div class="bar bottom"><small>仅统计本机已确定的角色</small><button id="clear">清空记录</button></div></dialog>
 <div id="fx" aria-hidden="true"></div>
 <script>
 "use strict";
@@ -481,7 +524,7 @@ const palette=['#53c5ff','#61e32b','#2579fa','#bd43ef','#ff3c49','#ffbe00','#ff4
 const roster=rarities.flatMap((r,g)=>r.brawlers.map(b=>({...b,g,color:palette[g],group:r.name})));
 const lookup=new Map(roster.map(b=>[b.en,b]));
 const key='brawl-wheel-local-v2';
-const base={fast:false,vol:40,mute:false,gap:0,exclude:[],history:[],counts:{},filterOn:false,roles:[],cold:false,bias:3,cycle:false,rounds:{}};
+const base={lang:"zh-CN",fast:false,vol:40,mute:false,gap:0,exclude:[],history:[],counts:{},filterOn:false,roles:[],cold:false,bias:3,cycle:false,rounds:{}};
 let state={...base},persistent=true;
 try{
  const raw=JSON.parse(localStorage.getItem(key)||'null');
@@ -497,15 +540,154 @@ try{
    }
  }
 }catch{persistent=false}
+// Translate UI strings only. Names, class IDs and saved rounds keep stable keys.
+const strings={
+ "荒野": "BRAWL ",
+ "转盘": "WHEELS",
+ "这局": "WHO’S ",
+ "玩谁": "UP",
+ "统计与记录": "Stats and history",
+ "音效": "Sound",
+ "个性设置": "Settings",
+ "稀有度转盘": "Rarity wheel",
+ "选择可参与抽取的角色": "Choose brawlers for the pool",
+ "修改抽取规则": "Change draw settings",
+ "开始抽取": "SPIN",
+ "极速模式": "Quick spin",
+ "跳过动画 ›": "Skip ›",
+ "关闭": "Off",
+ "关闭窗口": "Close",
+ "玩法": "Draw",
+ "角色池": "Pool",
+ "头像": "Portraits",
+ "通用": "General",
+ "语言": "Language",
+ "职业筛选": "Filter by class",
+ "只抽指定职业，可同时选择多个。": "Pick one or more classes to include.",
+ "全英雄轮巡": "Full rotation",
+ "池内每人抽一次再开新一轮。各角色池单独保存进度。": "Draw everyone once per round. Each pool keeps its own progress.",
+ "重置进度": "Reset round",
+ "本轮进度": "Round progress",
+ "轮巡进度": "Round progress",
+ "冷门角色优先": "Favor less recent picks",
+ "越久没抽到，机会越大。最近 30 抽没出现的角色权重最高。": "Odds rise with each draw since a brawler last appeared. After 30 draws, they reach the maximum weight.",
+ "最高权重": "Max weight",
+ "防重复": "Avoid repeats",
+ "排除最近出战的角色。可抽人数不足时，先放回最早出战的角色。": "Skip recent picks. If none are left, the oldest pick becomes available first.",
+ "下次抽取概率": "Odds for the next draw",
+ "音效音量": "Sound volume",
+ "抽取偏好、轮巡进度和出战记录保存在本机当前浏览器中。": "Your settings, rotation progress and history stay in this browser.",
+ "我的头像": "My portraits",
+ "只保存在本机当前浏览器": "Stored in this browser only",
+ "批量导入": "Import files",
+ "图片用角色中文名或英文名命名，如「雷伊.png」「Ruby.webp」。也可点下方角色，单独指定任意文件名的图片。": "Use English or Chinese brawler names for filenames, such as Rey.png or Ruby.webp. To use a different filename, pick a brawler below.",
+ "搜索角色": "Search brawlers",
+ "搜索头像": "Search portraits",
+ "移除模式": "Remove",
+ "搜索中文名、英文名或职业": "Search by name or class",
+ "选中所示": "Select shown",
+ "取消所示": "Deselect shown",
+ "保存在当前浏览器": "Saved in this browser",
+ "保存设置": "Save settings",
+ "出战统计": "Draw stats",
+ "仅统计本机已确定的角色": "Draws in this browser only",
+ "清空记录": "Clear history",
+ "起始角色": "Starting Brawler",
+ "起始": "Starter",
+ "稀有": "Rare",
+ "超稀有": "Super Rare",
+ "史诗": "Epic",
+ "神话": "Mythic",
+ "传奇": "Legendary",
+ "超凡": "Ultra Legendary",
+ "坦克": "Tank",
+ "突袭者": "Assassin",
+ "火力手": "Damage Dealer",
+ "射手": "Marksman",
+ "投弹手": "Artillery",
+ "控场": "Controller",
+ "辅助": "Support",
+ "浏览器无法保存，本次打开期间有效": "Unable to save. Changes will last for this session only.",
+ "冷门优先": "Weighted picks",
+ "开启音效": "Unmute",
+ "关闭音效": "Mute",
+ "这局就选你！": "YOUR PICK!",
+ "返回转盘": "Back",
+ "再抽一次": "Spin again",
+ "当前浏览器无法保存头像": "This browser cannot store portraits.",
+ "头像保存失败，请检查浏览器剩余空间": "Could not save portraits. Check browser storage.",
+ "结束移除": "Done",
+ "没有可移除的头像": "No portraits to remove",
+ "没有匹配角色": "No matching brawlers",
+ "点击头像标记移除，保存后恢复面具。": "Select portraits to remove. Save to restore their masks.",
+ "正在检查图片…": "Checking images…",
+ "支持 PNG、JPG、WebP、AVIF，单张不超过 8 MB。": "PNG, JPG, WebP or AVIF, up to 8 MB each.",
+ "浏览器未开启本地图片存储。": "Local image storage is unavailable.",
+ "可多选，数字为角色池中已勾选的人数。": "Choose any combination. Counts reflect your pool.",
+ "转盘等分展示稀有度。": "The wheel shows equal slices for display. ",
+ "根据可抽角色的权重合计计算概率。": "Odds reflect the total weight of eligible brawlers.",
+ "每位可抽角色机会相同。": "Each eligible brawler has equal odds.",
+ "请在玩法里选择职业": "Select a class in Draw.",
+ "所选职业没有已勾选的角色": "No brawlers in these classes are selected.",
+ "至少选中 1 位角色": "Select at least one brawler.",
+ "正在检查头像…": "Checking portraits…",
+ "仅本次打开期间有效": "This session only",
+ "重置当前角色池的轮巡进度？其他池和出战统计都会保留。保存设置后生效。": "Reset this pool’s rotation when you save? Other pools and draw stats will stay intact.",
+ "全部": "All",
+ "设置已保存": "Settings saved",
+ "清空全部出战记录、统计和轮巡进度？个性设置和头像会保留。": "Clear all history, stats and rotation progress? Your settings and portraits will stay intact.",
+ "当前浏览器无法读取设置，已使用默认值": "Could not read settings. Using defaults."
+};
+let english=state.lang==='en';
+const t=cn=>english?(strings[cn]??cn):cn;
+const displayName=b=>english?b.en:b.cn;
+const searchText=b=>[b.cn,b.en,b.role,strings[b.role]].join(' ').toLowerCase();
+const fixedCopy=[];
+for(const root of document.querySelectorAll('body > header,body > main,body > dialog,#skip')){
+ const nodes=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ for(let node=nodes.nextNode();node;node=nodes.nextNode()){
+  const original=node.data,key=original.trim();
+  if(Object.hasOwn(strings,key))fixedCopy.push(()=>{node.data=original.replace(key,t(key))});
+ }
+ for(const el of [root,...root.querySelectorAll('[placeholder],[title],[aria-label]')]){
+  for(const attr of ['title','placeholder','aria-label']){
+   const value=el.getAttribute(attr);
+   if(value&&Object.hasOwn(strings,value))fixedCopy.push(()=>el.setAttribute(attr,t(value)));
+  }
+ }
+}
+function applyLanguage(code){
+ english=code==='en';
+ document.documentElement.lang=english?'en':'zh-CN';
+ document.title=english?'Brawl Wheels · Brawl Stars Brawler Picker':'荒野转盘 · Brawl Stars 角色抽取';
+ for(const change of fixedCopy)change();
+ $('language').value=code;
+ $('languageBtn').textContent=english?'中':'EN';
+ $('languageBtn').title=english?'Switch to Simplified Chinese':'切换至 English';
+ $('languageBtn').setAttribute('aria-label',$('languageBtn').title);
+ $('notice').textContent='';
+ document.querySelectorAll('#wheel [data-rarity]').forEach(el=>{
+   const index=Number(el.dataset.rarity);
+   const label=t(index?rarities[index].name:'起始');
+   el.textContent=label;
+   if(english&&label.length>8){
+    el.setAttribute('textLength','111');
+    el.setAttribute('lengthAdjust','spacingAndGlyphs');
+   }else el.removeAttribute('textLength');
+ });
+ refresh();
+ if(!$('stage').hidden && !running && state.history.length)renderResult(lookup.get(state.history[0].en));
+}
+
 let noticeTimer;
 function toast(s){clearTimeout(noticeTimer);$('notice').textContent=s;noticeTimer=setTimeout(()=>$('notice').textContent='',2300)}
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(state));persistent=true}
- catch{persistent=false;toast('浏览器无法保存，本次打开期间有效')}
+ catch{persistent=false;toast(t('浏览器无法保存，本次打开期间有效'))}
 }
 // A round belongs to a specific set of eligible names. The short-term
 // anti-repeat window and probability settings don't change that set.
-const roles=['坦克','突袭者','火力手','射手','投弹手','控场','辅助'];
+const roles=["坦克","突袭者","火力手","射手","投弹手","控场","辅助"];
 function poolInfo(cfg){
  const list=roster.filter(b=>!cfg.exclude.includes(b.en)&&(!cfg.filterOn||cfg.roles.includes(b.role)));
  const id=list.map(b=>b.en).sort().join('|');
@@ -541,18 +723,19 @@ function drawWinner(list,cfg=state){
  return list[list.length-1];
 }
 function roundLabel(info){
+ if(english)return 'Round '+info.round.number+(info.complete?' complete':'')+' · '+info.done+' / '+info.list.length;
  return '第 '+info.round.number+' 轮'+(info.complete?'完成':'')+' · '+info.done+' / '+info.list.length;
 }
 function updateRules(){
  const parts=[];
- if(state.filterOn)parts.push(state.roles.length<=2?state.roles.join(' / '):state.roles.length+' 个职业');
- if(state.cold)parts.push('冷门优先');
+ if(state.filterOn)parts.push(state.roles.length<=2?state.roles.map(t).join(' / '):state.roles.length+(english?' classes':' 个职业'));
+ if(state.cold)parts.push(t('冷门优先'));
  const info=poolInfo(state);
  $('rules').hidden=!parts.length&&!state.cycle;
  $('rules').innerHTML=(parts.length?'<span>'+parts.join(' · ')+'</span>':'')+
-  (state.cycle?'<span>'+icon('cycle')+roundLabel(info)+'</span><progress aria-label="轮巡进度" value="'+info.done+'" max="'+info.list.length+'"></progress>':'');
+  (state.cycle?'<span>'+icon('cycle')+roundLabel(info)+'</span><progress aria-label="'+t("轮巡进度")+'" value="'+info.done+'" max="'+info.list.length+'"></progress>':'');
  $('roundNote').hidden=!state.cycle;
- $('roundNote').textContent=roundLabel(info)+(info.complete?'　下次开启新一轮':'');
+ $('roundNote').textContent=roundLabel(info)+(info.complete?(english?' · New round next spin':'　下次开启新一轮'):'');
 }
 function pick(list){return list[Math.floor(Math.random()*list.length)]}
 const paths=[
@@ -573,7 +756,7 @@ function draw(){
    grads+=`<linearGradient id="g${g}" x2="0" y2="1"><stop stop-color="${palette[g]}"/><stop offset=".56" stop-color="${palette[g]}"/><stop offset="1" stop-color="#421157"/></linearGradient>`;
    wedges+=`<g transform="rotate(${a})" data-group="${g}"><path d="M0 0L${-x} ${-y}A263 263 0 0 1 ${x} ${-y}Z" stroke="#170c31" stroke-width="6" fill="url(#g${g})"/>
    <path d="M0 0L${-x+6} ${-y}Q-74-257-24-257Z" fill="#fff" opacity=".11"/><path d="M-105-234 Q0-279 105-234" stroke="#fff" opacity=".33" stroke-width="6" fill="none"/></g>`;
-   labels+=`<g transform="rotate(${a}) translate(0 -175) rotate(${-a})"><g class="upright"><g transform="translate(0 -18) scale(.94)">${emblem(g)}</g><text y="39">${g?rarities[g].name:'起始'}</text></g></g>`;
+   labels+=`<g transform="rotate(${a}) translate(0 -175) rotate(${-a})"><g class="upright"><g transform="translate(0 -18) scale(.94)">${emblem(g)}</g><text y="39" data-rarity="${g}"></text></g></g>`;
  });
  for(let i=0;i<42;i++)lights+=`<g transform="rotate(${i*360/42}) translate(0 -280)"><circle r="9.2" fill="#301042"/><circle r="7" fill="${i%2?'#ffb11a':'#ffeb44'}"/><circle cy="-1.5" r="4.5" fill="#fffbd8"/></g>`;
  $('wheel').innerHTML=`<defs>${grads}</defs>
@@ -593,13 +776,14 @@ const order=draw();
 function refresh(){
  updateRules();
  const pool=available();
- $('poolBtn').innerHTML=icon('team')+'<strong>'+pool.length+'</strong> 位可抽'+icon('arrow');
+ $('poolBtn').innerHTML=icon('team')+'<strong>'+pool.length+'</strong>'+(english?' available':' 位可抽')+icon('arrow');
  set('quick',state.fast);
  $('audioBtn').innerHTML=icon(state.mute||!state.vol?'mute':'sound');
  set('audioBtn',!state.mute&&!!state.vol);
- $('audioBtn').title=state.mute||!state.vol?'开启音效':'关闭音效';
+ $('audioBtn').title=state.mute||!state.vol?t('开启音效'):t('关闭音效');
+ $('audioBtn').setAttribute('aria-label',$('audioBtn').title);
  $('recent').hidden=!state.history.length;
- $('recent').innerHTML='最近出战 '+state.history.slice(0,5).map(h=>{const b=lookup.get(h.en);return `<span style="--tone:${b.color}">${b.cn}</span>`}).join('');
+ $('recent').innerHTML=(english?'Recent picks':'最近出战 ')+state.history.slice(0,5).map(h=>{const b=lookup.get(h.en);return `<span style="--tone:${b.color}">${displayName(b)}</span>`}).join('');
  document.querySelectorAll('[data-group]').forEach(e=>e.style.opacity=pool.some(b=>b.g===+e.dataset.group)?1:.23);
 }
 function update(p){Object.assign(state,p);persist();refresh()}
@@ -664,9 +848,9 @@ function mask(b,shade){
 function tile(b){
  const id=roster.indexOf(b);
  const shade=['#fff585','#69e6ff','#ff8edc','#82ffb5','#ffb353','#b9a2ff'][id%6];
- return `<div class="tile" style="--tone:${b.color}" data-id="${id}"><small>${b.group} · ${b.role}</small>
+ return `<div class="tile" style="--tone:${b.color}" data-id="${id}"><small>${t(b.group)}${english?'':' · '+b.role}</small>
  ${portrait(b,shade)}
- <b style="font-size:${Math.min(16,90/b.cn.length)}cqw">${b.cn}</b><em>${b.en}</em></div>`;
+ <b style="font-size:${english?Math.min(15,148/displayName(b).length):Math.min(16,90/b.cn.length)}cqw">${displayName(b)}</b><em>${english?t(b.role):b.en}</em></div>`;
 }
 function showStage(){
  $('home').hidden=true;$('stage').hidden=false;
@@ -676,7 +860,7 @@ function showStage(){
 function lock(value){
  running=value;document.body.classList.toggle('busy',value);
  $('skip').hidden=!value||skip;$('controls').inert=value;
- $('settingsBtn').disabled=$('statBtn').disabled=value;
+ $('languageBtn').disabled=$('settingsBtn').disabled=$('statBtn').disabled=value;
 }
 const labels=document.querySelectorAll('.upright');
 function turn(degrees){
@@ -709,7 +893,7 @@ async function roll(){
  showStage();
  if(!skip){
   $('slot').hidden=false;
-  $('headline').textContent=winner.group+' !';
+  $('headline').textContent=t(winner.group)+'!';
   const candidates=pool.filter(b=>b.g===winner.g);
   const line=Array.from({length:26},()=>pick(candidates));
   for(let i=1;i<line.length;i++)if(candidates.length>1&&line[i]===line[i-1])line[i]=pick(candidates.filter(b=>b!==line[i-1]));
@@ -727,13 +911,16 @@ async function roll(){
  lock(false);
  finish(winner);
 }
+function renderResult(b){
+ showStage();$('headline').textContent=t('这局就选你！');$('picks').innerHTML=tile(b);
+ $('actions').innerHTML='<button class="back">' + t('返回转盘') + '</button><button class="primary">'+icon('shuffle')+t('再抽一次')+'</button>';
+ $('actions').firstChild.onclick=home;$('actions').lastChild.onclick=roll;
+}
 function finish(b){
- showStage();$('headline').textContent='这局就选你！';$('picks').innerHTML=tile(b);
+ renderResult(b);
  markRound(b);
  state.history.unshift({en:b.en,time:Date.now()});state.history.length=Math.min(100,state.history.length);
  state.counts[b.en]=(state.counts[b.en]||0)+1;persist();refresh();
- $('actions').innerHTML='<button class="back">返回转盘</button><button class="primary">'+icon('shuffle')+'再抽一次</button>';
- $('actions').firstChild.onclick=home;$('actions').lastChild.onclick=roll;
  [1,1.25,1.5,2].forEach((v,i)=>tone((258+b.g*18)*v,.32,'triangle',i*.085));
  if(!skip&&!reduced.matches){
   for(let i=0;i<55;i++){
@@ -795,11 +982,11 @@ function stagePhoto(b,file,url){
 }
 async function saveImages(){
  if(!pending.size)return;
- if(!db)throw Error('当前浏览器无法保存头像');
+ if(!db)throw Error(t('当前浏览器无法保存头像'));
  await new Promise((resolve,reject)=>{
   const tx=db.transaction('photos','readwrite'),store=tx.objectStore('photos');
   tx.oncomplete=resolve;
-  tx.onabort=()=>reject(Error('头像保存失败，请检查浏览器剩余空间'));
+  tx.onabort=()=>reject(Error(t('头像保存失败，请检查浏览器剩余空间')));
   for(const [name,change] of pending){
    if(change.file)store.put(change.file,name);else store.delete(name);
   }
@@ -812,15 +999,15 @@ async function saveImages(){
 }
 function renderFaces(){
  const q=$('faceQuery').value.trim().toLowerCase();
- const list=roster.filter(b=>(!removing||photoURL(b))&&(b.cn+b.en+b.role).toLowerCase().includes(q));
+ const list=roster.filter(b=>(!removing||photoURL(b))&&searchText(b).includes(q));
  $('faceTotal').textContent=roster.filter(b=>photoURL(b)).length+' / '+roster.length;
  set('removeFace',removing);
- $('removeFace').textContent=removing?'结束移除':'移除模式';
+ $('removeFace').textContent=removing?t('结束移除'):t('移除模式');
  $('faceGrid').innerHTML=list.map(b=>{
    const src=photoURL(b);
    return '<button data-i="'+roster.indexOf(b)+'" title="'+b.en+'" style="--tone:'+b.color+'">'+
-    (src?'<img class="mini" src="'+src+'" alt="">':'<span>＋</span>')+b.cn+'</button>';
- }).join('')||'<p>'+(removing?'没有可移除的头像':'没有匹配角色')+'</p>';
+    (src?'<img class="mini" src="'+src+'" alt="">':'<span>＋</span>')+displayName(b)+'</button>';
+ }).join('')||'<p>'+(removing?t('没有可移除的头像'):t('没有匹配角色'))+'</p>';
 }
 function chooseFiles(b){
  if(importing)return;
@@ -833,7 +1020,7 @@ $('batch').onclick=()=>chooseFiles(null);
 $('faceQuery').oninput=renderFaces;
 $('removeFace').onclick=()=>{
  removing=!removing;
- $('faceMessage').textContent=removing?'点击头像标记移除，保存后恢复面具。':'';
+ $('faceMessage').textContent=removing?t('点击头像标记移除，保存后恢复面具。'):'';
  renderFaces();
 };
 $('faceGrid').onclick=e=>{
@@ -847,7 +1034,7 @@ const fileNames=new Map(roster.flatMap(b=>[b.en,b.cn].map(n=>[normalizeName(n),b
 $('files').onchange=async()=>{
  const session=editSession,files=Array.from($('files').files),single=individual;
  if(!files.length)return;
- importing=true;options();$('faceMessage').textContent='正在检查图片…';
+ importing=true;options();$('faceMessage').textContent=t('正在检查图片…');
  const used=new Set(),bad=[];
  for(const file of files){
   if(session!==editSession)return;
@@ -866,10 +1053,10 @@ $('files').onchange=async()=>{
  }
  if(session!==editSession)return;
  importing=false;removing=false;
- $('faceMessage').textContent='已匹配 '+used.size+' 张，保存后生效。'+(bad.length?'跳过 '+bad.length+' 张（名称重复、无法匹配、格式不支持或超过 8 MB）　'+bad.slice(0,3).join('、'):'');
+ $('faceMessage').textContent=english?'Matched '+used.size+'. Save to apply.'+(bad.length?' Skipped '+bad.length+' duplicate, unmatched or unsupported files (8 MB max) · '+bad.slice(0,3).join(', '):''):'已匹配 '+used.size+' 张，保存后生效。'+(bad.length?'跳过 '+bad.length+' 张（名称重复、无法匹配、格式不支持或超过 8 MB）　'+bad.slice(0,3).join('、'):'');
  renderFaces();renderPool();
 };
-$('prefs').addEventListener('close',()=>{editSession++;importing=false;clearPending()});
+$('prefs').addEventListener('close',()=>{editSession++;importing=false;clearPending();if($('language').value!==state.lang)applyLanguage(state.lang)});
 let draft,filter=-1;
 function page(id){
  document.querySelectorAll('[data-page]').forEach(btn=>{
@@ -883,7 +1070,7 @@ function openSettings(id){
  $('filterOpt').checked=state.filterOn;$('cycleOpt').checked=state.cycle;
  $('coldOpt').checked=state.cold;$('bias').value=state.bias;
  $('faceQuery').value='';removing=false;
- $('faceMessage').textContent=db?'支持 PNG、JPG、WebP、AVIF，单张不超过 8 MB。':'浏览器未开启本地图片存储。';
+ $('faceMessage').textContent=db?t('支持 PNG、JPG、WebP、AVIF，单张不超过 8 MB。'):t('浏览器未开启本地图片存储。');
  renderFaces();
  $('fastOpt').checked=state.fast;
  $('vol').value=state.mute?0:state.vol;$('gap').value=state.gap;
@@ -896,21 +1083,21 @@ document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('di
 document.querySelectorAll('[data-page]').forEach(btn=>btn.onclick=()=>page(btn.dataset.page));
 function shown(){
  const q=$('query').value.trim().toLowerCase();
- return roster.filter(b=>(filter===-1||b.g===filter)&&(b.cn+b.en.toLowerCase()+b.role).includes(q));
+ return roster.filter(b=>(filter===-1||b.g===filter)&&searchText(b).includes(q));
 }
 let saving=false;
 function options(){
  draft.gap=+$('gap').value;draft.bias=+$('bias').value;
  draft.filterOn=$('filterOpt').checked;draft.cycle=$('cycleOpt').checked;draft.cold=$('coldOpt').checked;
- $('volVal').textContent=$('vol').value+'%';$('gapVal').textContent=draft.gap?'最近 '+draft.gap+' 局':'关闭';
- $('biasBox').hidden=!draft.cold;$('biasVal').textContent=draft.bias+' 倍';
+ $('volVal').textContent=$('vol').value+'%';$('gapVal').textContent=draft.gap?(english?'Last '+draft.gap:'最近 '+draft.gap+' 局'):t('关闭');
+ $('biasBox').hidden=!draft.cold;$('biasVal').textContent=draft.bias+(english?'×':' 倍');
  $('roles').hidden=!draft.filterOn;
- $('roleHint').textContent=draft.filterOn?'可多选，数字为角色池中已勾选的人数。':'只抽指定职业，可同时选择多个。';
+ $('roleHint').textContent=draft.filterOn?t('可多选，数字为角色池中已勾选的人数。'):t('只抽指定职业，可同时选择多个。');
  const info=poolInfo(draft),list=available(draft);
  roles.forEach((role,i)=>{
   const count=roster.filter(b=>b.role===role&&!draft.exclude.includes(b.en)).length;
   const button=$('roles').children[i];
-  button.innerHTML=role+' <small>'+count+'</small>';
+  button.innerHTML=t(role)+' <small>'+count+'</small>';
   button.setAttribute('aria-pressed',draft.roles.includes(role));
  });
  $('cycleInfo').hidden=!draft.cycle||!info.list.length;
@@ -920,11 +1107,11 @@ function options(){
  const totals=rarities.map(()=>0);
  for(const b of list)totals[b.g]+=weight(b,draft);
  const sum=totals.reduce((x,y)=>x+y,0);
- $('odds').innerHTML=rarities.map((r,g)=>`<span style="--tone:${palette[g]}">${r.name} ${(totals[g]*100/(sum||1)).toFixed(1)}%</span>`).join('');
- $('explain').textContent='转盘等分展示稀有度。'+(draft.cold?'根据可抽角色的权重合计计算概率。':'每位可抽角色机会相同。');
- const issue=!list.length?(draft.filterOn&&!draft.roles.length?'请在玩法里选择职业':draft.filterOn?'所选职业没有已勾选的角色':'至少选中 1 位角色'):'';
+ $('odds').innerHTML=rarities.map((r,g)=>`<span style="--tone:${palette[g]}">${t(r.name)} ${(totals[g]*100/(sum||1)).toFixed(1)}%</span>`).join('');
+ $('explain').textContent=t('转盘等分展示稀有度。')+(draft.cold?t('根据可抽角色的权重合计计算概率。'):t('每位可抽角色机会相同。'));
+ const issue=!list.length?(draft.filterOn&&!draft.roles.length?t('请在玩法里选择职业'):draft.filterOn?t('所选职业没有已勾选的角色'):t('至少选中 1 位角色')):'';
  $('save').disabled=!!issue||importing||saving;
- $('saveHint').textContent=issue||(importing?'正在检查头像…':!persistent?'仅本次打开期间有效':'下次可抽 '+list.length+' 位 · 池内 '+info.list.length+' 位');
+ $('saveHint').textContent=issue||(importing?t('正在检查头像…'):!persistent?t('仅本次打开期间有效'):english?list.length+' eligible · '+info.list.length+' in pool':'下次可抽 '+list.length+' 位 · 池内 '+info.list.length+' 位');
  $('saveHint').classList.toggle('warn',!!issue);
 }
 $('roles').innerHTML=roles.map(r=>'<button data-role="'+r+'"></button>').join('');
@@ -935,16 +1122,16 @@ $('roles').onclick=e=>{
  options();
 };
 $('restartCycle').onclick=()=>{
- if(confirm('重置当前角色池的轮巡进度？其他池和出战统计都会保留。保存设置后生效。')){
+ if(confirm(t('重置当前角色池的轮巡进度？其他池和出战统计都会保留。保存设置后生效。'))){
   delete draft.rounds[poolInfo(draft).id];options();
  }
 };
 for(const id of ['filterOpt','coldOpt','cycleOpt','bias','gap','vol'])$(id).oninput=options;
 function renderPool(){
  options();
- $('filters').innerHTML=['全部',...rarities.map(r=>r.name)].map((s,i)=>`<button data-filter="${i-1}" class="${i-1===filter?'active':''}">${s}</button>`).join('');
- $('selected').textContent='已选 '+(roster.length-draft.exclude.length)+' / '+roster.length;
- $('roster').innerHTML=shown().map(b=>`<button title="${b.en} · ${b.role}" data-index="${roster.indexOf(b)}" style="--tone:${b.color}" aria-pressed="${!draft.exclude.includes(b.en)}">${photoURL(b)?'<img class="mini" alt="" src="'+photoURL(b)+'">':''}<span>${b.cn}<small>${b.role}</small></span></button>`).join('')||'<p>没有匹配角色</p>';
+ $('filters').innerHTML=[t('全部'),...rarities.map(r=>t(r.name))].map((s,i)=>`<button data-filter="${i-1}" class="${i-1===filter?'active':''}">${s}</button>`).join('');
+ $('selected').textContent=(english?'Selected ':'已选 ')+(roster.length-draft.exclude.length)+' / '+roster.length;
+ $('roster').innerHTML=shown().map(b=>`<button title="${b.en} · ${t(b.role)}" data-index="${roster.indexOf(b)}" style="--tone:${b.color}" aria-pressed="${!draft.exclude.includes(b.en)}">${photoURL(b)?'<img class="mini" alt="" src="'+photoURL(b)+'">':''}<span>${displayName(b)}<small>${t(b.role)}</small></span></button>`).join('')||'<p>没有匹配角色</p>';
 }
 $('filters').onclick=e=>{if(e.target.dataset.filter!==undefined){filter=+e.target.dataset.filter;renderPool()}};
 $('roster').onclick=e=>{
@@ -953,7 +1140,7 @@ $('roster').onclick=e=>{
  if(draft.exclude.includes(b.en))draft.exclude=draft.exclude.filter(x=>x!==b.en);
  else draft.exclude.push(b.en);
  btn.setAttribute('aria-pressed',!draft.exclude.includes(b.en));
- $('selected').textContent='已选 '+(roster.length-draft.exclude.length)+' / '+roster.length;
+ $('selected').textContent=(english?'Selected ':'已选 ')+(roster.length-draft.exclude.length)+' / '+roster.length;
  options();
 };
 $('all').onclick=()=>{const visible=shown().map(b=>b.en);draft.exclude=draft.exclude.filter(x=>!visible.includes(x));renderPool()};
@@ -974,25 +1161,34 @@ $('save').onclick=async()=>{
   saving=false;close.disabled=false;$('prefs').querySelector('.scroll').inert=false;options();
  }
  const vol=+$('vol').value;
- update({cycle:draft.cycle,rounds:draft.rounds,cold:draft.cold,bias:draft.bias,
+ update({lang:$('language').value,cycle:draft.cycle,rounds:draft.rounds,cold:draft.cold,bias:draft.bias,
    filterOn:draft.filterOn,roles:draft.roles,gap:draft.gap,exclude:draft.exclude,fast:$('fastOpt').checked,vol:vol||state.vol,mute:vol===0});
- $('prefs').close();home();if(persistent)toast('设置已保存');
+ $('prefs').close();home();if(persistent)toast(t('设置已保存'));
 };
 function stats(){
  const rows=roster.filter(b=>state.counts[b.en]).sort((a,b)=>state.counts[b.en]-state.counts[a.en]);
  const total=rows.reduce((n,b)=>n+state.counts[b.en],0);
- const log=(b,txt)=>`<div class="log" style="--tone:${b.color}">${b.cn}<small>${txt}</small></div>`;
- $('records').innerHTML=`<div class="score"><div><strong>${total}</strong>总出战</div><div><strong>${rows.length}</strong>不同角色</div></div>`+
- (total?'<h3>出战最多 · 前五名</h3>'+rows.slice(0,5).map(b=>log(b,state.counts[b.en]+' 次')).join('')+
- '<h3>最近出战 · 最多 100 局</h3>'+state.history.map(h=>log(lookup.get(h.en),new Date(h.time).toLocaleString('zh-CN'))).join(''):'<h3>还没有出战记录</h3><p>抽到第一位角色后，就可以在这里查看统计了。</p>');
+ const log=(b,txt)=>`<div class="log" style="--tone:${b.color}">${displayName(b)}<small>${txt}</small></div>`;
+ $('records').innerHTML=`<div class="score"><div><strong>${total}</strong>${english?"Draws":"总出战"}</div><div><strong>${rows.length}</strong>${english?"Brawlers":"不同角色"}</div></div>`+
+ (total?(english?'<h3>Top 5 picks</h3>':'<h3>出战最多 · 前五名</h3>')+rows.slice(0,5).map(b=>log(b,state.counts[b.en]+(english?'×':' 次'))).join('')+
+ (english?'<h3>Recent picks · Last 100 draws</h3>':'<h3>最近出战 · 最多 100 局</h3>')+state.history.map(h=>log(lookup.get(h.en),new Date(h.time).toLocaleString(english?'en-US':'zh-CN'))).join(''):english?'<h3>No picks yet</h3><p>Spin the wheel to see your first pick here.</p>':'<h3>还没有出战记录</h3><p>抽到第一位角色后，就可以在这里查看统计了。</p>');
  $('clear').disabled=!total;
 }
 $('statBtn').onclick=()=>{stats();$('stats').showModal()};
-$('clear').onclick=()=>{if(confirm('清空全部出战记录、统计和轮巡进度？个性设置和头像会保留。')){update({counts:{},history:[],rounds:{}});home();stats()}};
+$('clear').onclick=()=>{if(confirm(t('清空全部出战记录、统计和轮巡进度？个性设置和头像会保留。'))){update({counts:{},history:[],rounds:{}});home();stats()}};
 $('settingsBtn').disabled=$('start').disabled=$('poolBtn').disabled=true;
 photoReady.then(()=>{$('settingsBtn').disabled=$('start').disabled=$('poolBtn').disabled=false;refresh()});
-refresh();
-if(!persistent)toast('当前浏览器无法读取设置，已使用默认值');
+$('languageBtn').onclick=()=>{
+ if(running)return;
+ state.lang=english?'zh-CN':'en';applyLanguage(state.lang);persist();
+};
+$('language').onchange=()=>{
+ applyLanguage($('language').value);
+ renderPool();renderFaces();
+ if(!importing)$('faceMessage').textContent=db?t('支持 PNG、JPG、WebP、AVIF，单张不超过 8 MB。'):t('浏览器未开启本地图片存储。');
+};
+applyLanguage(state.lang);
+if(!persistent)toast(t('当前浏览器无法读取设置，已使用默认值'));
 
 </script>
 </body></html>

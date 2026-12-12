@@ -1,37 +1,47 @@
-# 荒野转盘 · Brawl Wheels
+# Brawl Wheels
 
-[打开转盘，抽出这局要玩的英雄](https://mrw215.github.io/brawl-wheels/)
+**[Spin the wheel](https://mrw215.github.io/brawl-wheels/)** · 111 brawlers · 7 classes · English and Simplified Chinese
 
-每次打开《荒野乱斗》，看着一整排英雄，反而不知道这局玩谁。我做了这个转盘，让它帮我选一个，也给那些很久没玩的英雄一次出场机会。
+I built this for the moments when I open Brawl Stars, scroll through my brawlers and still have no idea who to play. One spin picks my next brawler and gives the ones I rarely play a chance to come up.
 
-目前收录 **111 位英雄，覆盖 7 种职业**。点击「开始抽取」，转盘先揭晓稀有度，接着滚轮停在本局英雄上。想直接看结果，可以开启「极速模式」。
+The wheel reveals the rarity first, then the arcade reel lands on a brawler. Turn on **Quick spin** to go straight to the result.
 
-## 更新记录
+## Language
 
-### 2026-12-12 · 街机转盘与个性化抽取
+Click **EN** in the top bar to switch to English or **中** to switch to Simplified Chinese. You can also choose **Settings → General → Language** and save. The first visit defaults to Simplified Chinese. Switching languages keeps your pool, portraits, history and rotation progress intact.
 
-- 重做转盘和结果卡，加入荒野黄昏背景、街机滚轮、抽取音效和可跳过的动画。
-- 新增职业多选、全英雄轮巡和冷门角色优先。三个选项默认关闭，可以搭配使用。
-- 加入角色池搜索、防重复、出战统计和本地头像导入。
-- 补齐文斯、雷电蛙、雷伊和露比，角色池由 107 位扩充到 111 位。
+## Customize your draws
 
-## 怎么搭配
+Open **Settings → Pool** to deselect brawlers you haven't unlocked. You can search by English name, Chinese name or class.
 
-| 想怎么玩 | 在「设置 → 玩法」中调整 |
+Under **Settings → Draw**, combine any of these options.
+
+| Option | What it does |
 | --- | --- |
-| 今天只想玩远程或辅助 | 开启「职业筛选」，勾选射手和辅助，共 25 位 |
-| 想把可用英雄都玩一遍 | 开启「全英雄轮巡」，池内每人抽过一次才进入下一轮。不同角色池分别保存进度 |
-| 想多玩平时抽不到的英雄 | 开启「冷门角色优先」，最近 30 抽没有出现的英雄获得最高权重，可设置为 2～5 倍 |
-| 刚抽过的先别来 | 调整「防重复」，最多跳过最近 30 抽。人数不足时，按出战先后逐个放回 |
+| Filter by class | Include one or more classes. For example, Marksman and Support together give you 25 brawlers before exclusions. |
+| Full rotation | Draw everyone in your pool once before the next round begins. Each distinct pool keeps its own progress. |
+| Favor less recent picks | Increase a brawler's weight with each draw since their last appearance. Brawlers absent for 30 draws get the maximum weight, adjustable from 2× to 5×. |
+| Avoid repeats | Skip picks from the last 1–30 draws. If no eligible brawlers remain, the oldest picks return first. |
 
-没有解锁的英雄可以在「设置 → 角色池」里取消勾选。默认每位可抽英雄机会相同，转盘上的等分色块只用来展示稀有度。展开「下次抽取概率」可以查看当前规则下各稀有度的实际概率。
+All options start off. By default, each eligible brawler has the same chance of being drawn. The wheel uses equal slices for readability. Expand **Odds for the next draw** to see the actual probabilities by rarity.
 
-## 离线使用与保存
+## Offline use and portraits
 
-下载 `index.html` 后用浏览器打开即可。偏好、出战记录、轮巡进度和导入的图片都保存在当前浏览器中，不会上传。网页版与本地文件的记录不互通，清除浏览器数据可能会丢失记录。
+Open [index.html](./index.html) on GitHub, select **Download raw file**, and open it in a browser. No build step or installation is required.
 
-「设置 → 头像」支持导入自己的图片。批量导入时用英雄的中文名或英文名作文件名，例如 `雷伊.png` 或 `Ruby.webp`。没有图片时会显示原创面具。
+Use **Settings → Portraits** to import your own images. For batch imports, name each file after a brawler in English or Chinese, such as `Rey.png` or `Ruby.webp`. You can also choose a brawler and assign a file with any name. A custom mask appears wherever a portrait is missing.
+
+Settings, draw history, rotation progress and imported images stay in your browser. The hosted page and a local copy have separate storage. Clearing browser data can erase your saved progress.
+
+## What's new
+
+### 2026-12-12
+
+- Added English alongside Simplified Chinese, including the wheel, results, filters, settings and stats.
+- Redesigned the picker with an arcade reel, animated cards, sound controls and skippable animations.
+- Added class filters, full rotations, weighted draws, repeat protection, pool search, local portraits and draw history.
+- Expanded the roster from 107 to 111 with Vince, Thunder Frogs, Rey and Ruby.
 
 ---
 
-这是玩家自制的非官方选角工具，未经 Supercell 认可。详见 [Supercell 粉丝内容政策](https://supercell.com/en/fan-content-policy/)。
+Brawl Wheels is an unofficial fan project and is not endorsed by Supercell. See [Supercell's Fan Content Policy](https://supercell.com/en/fan-content-policy/) for details.
